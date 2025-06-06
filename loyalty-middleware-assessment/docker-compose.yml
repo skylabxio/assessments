@@ -1,0 +1,55 @@
+services:
+  coffeechain-mock:
+    build: ./mocks/coffeechain
+    container_name: coffeechain-api
+    ports:
+      - "8001:80"
+    environment:
+      - API_NAME=CoffeeChain
+      - LOG_LEVEL=INFO
+    networks:
+      - loyalty-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  telcocorp-mock:
+    build: ./mocks/telcocorp
+    container_name: telcocorp-api
+    ports:
+      - "8002:80"
+    environment:
+      - API_NAME=TelcoCorp
+      - LOG_LEVEL=INFO
+    networks:
+      - loyalty-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  fintechapp-mock:
+    build: ./mocks/fintechapp
+    container_name: fintechapp-api
+    ports:
+      - "8003:80"
+    environment:
+      - API_NAME=FintechApp
+      - LOG_LEVEL=INFO
+    networks:
+      - loyalty-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  loyalty-network:
+    driver: bridge
